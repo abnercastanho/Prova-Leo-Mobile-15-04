@@ -31,4 +31,45 @@ public class MainActivity extends AppCompatActivity {
         // Botões
         Button btnSalvar = findViewById(R.id.btnSalvar);
         Button btnListar = findViewById(R.id.btnListar);
-}
+
+        // Configuração do banco de dados usando Room
+        ProductDatabase db = Room.databaseBuilder(
+                        getApplicationContext(),
+                        ProductDatabase.class,
+                        "banco_produtos"
+                )
+                .allowMainThreadQueries()
+                .build();
+
+        // Pegando o DAO
+        productDao = db.productDao();
+
+        // Evento do botão salvar
+        btnSalvar.setOnClickListener(v -> {
+
+            Log.d("MainActivity", "Botão salvar produto clicado");
+
+            // Pegando dados digitados
+            String nome = etNomeProduto.getText().toString();
+            String codigo = etCodigoProduto.getText().toString();
+            String precoStr = etPrecoProduto.getText().toString();
+            String quantidadeStr = etQuantidadeProduto.getText().toString();
+
+            Log.d("MainActivity", "Dados: " + nome + ", " + codigo + ", " + precoStr + ", " + quantidadeStr);
+
+            // Validação básica
+            if (!nome.isEmpty() && !codigo.isEmpty() && !precoStr.isEmpty() && !quantidadeStr.isEmpty()) {
+
+                double preco = Double.parseDouble(precoStr);
+                int quantidade = Integer.parseInt(quantidadeStr);
+
+                // validação simples (positivos)
+                if (preco > 0 && quantidade > 0) {
+
+                }
+                // Criando objeto produto
+                Product produto = new Product();
+                produto.nome = nome;
+                produto.codigo = codigo;
+                produto.preco = preco;
+                produto.quantidade = quantidade;
