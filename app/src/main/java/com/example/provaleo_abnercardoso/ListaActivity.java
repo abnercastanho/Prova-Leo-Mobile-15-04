@@ -1,0 +1,15 @@
+//Layout principal da tela
+
+import android.widget.LinearLayout;<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:orientation="vertical"
+android:padding="16dp"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+
+<ListView
+android:id="@+id/listViewProdutos"
+android:layout_width="match_parent"
+android:layout_height="match_parent"/>
+
+</LinearLayout>
