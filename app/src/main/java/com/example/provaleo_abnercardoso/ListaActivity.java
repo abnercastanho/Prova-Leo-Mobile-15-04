@@ -2,7 +2,12 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 import com.example.provaleo_abnercardoso.Product;
+import com.example.provaleo_abnercardoso.ProductDao;
+import com.example.provaleo_abnercardoso.ProductDatabase;
+import com.example.provaleo_abnercardoso.R;
 
 import java.util.ArrayList;
 import java.util.List;

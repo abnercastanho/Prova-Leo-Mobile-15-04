@@ -15,7 +15,7 @@ public interface ProductDao {
     void inserir(Product product);
 
     @Query("SELECT * FROM Product")
-    List<Product> listarTodos();
+    List<Product> lista = productDao.listarTodos();
 
     @Delete
     void deletar(Product product);
