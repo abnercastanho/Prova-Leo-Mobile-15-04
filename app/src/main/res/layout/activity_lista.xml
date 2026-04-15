@@ -1,5 +1,3 @@
-//Layout principal da tela
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"

@@ -2,6 +2,8 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
+import com.example.provaleo_abnercardoso.Product;
+
 import java.util.ArrayList;
 import java.util.List;
 
