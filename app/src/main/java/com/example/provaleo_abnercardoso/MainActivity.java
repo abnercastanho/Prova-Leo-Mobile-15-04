@@ -18,4 +18,17 @@ public class MainActivity extends AppCompatActivity {
     private ProductDao productDao;
 
     @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main); // Define o layout da tela
+
+        // Inicializa os campos de entrada de dados do layout
+        etNomeProduto = findViewById(R.id.etNome);
+        etCodigoProduto = findViewById(R.id.etCodigo);
+        etPrecoProduto = findViewById(R.id.etPreco);
+        etQuantidadeProduto = findViewById(R.id.etQuantidade);
+
+        // Botões
+        Button btnSalvar = findViewById(R.id.btnSalvar);
+        Button btnListar = findViewById(R.id.btnListar);
 }
