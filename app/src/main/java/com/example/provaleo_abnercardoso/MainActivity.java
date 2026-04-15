@@ -1,7 +1,11 @@
 package com.example.provaleo_abnercardoso;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,9 +41,9 @@ public class MainActivity extends AppCompatActivity {
                         getApplicationContext(),
                         ProductDatabase.class,
                         "banco_produtos"
-                )
-                .allowMainThreadQueries()
+                ).allowMainThreadQueries()
                 .build();
+
 
         // Pegando o DAO
         productDao = db.productDao();
@@ -65,11 +69,40 @@ public class MainActivity extends AppCompatActivity {
 
                 // validação simples (positivos)
                 if (preco > 0 && quantidade > 0) {
+                    // Criando objeto produto
+                    Product produto = new Product();
+                    produto.nome = nome;
+                    produto.codigo = codigo;
+                    produto.preco = preco;
+                    produto.quantidade = quantidade;
+                    // Inserindo no banco
+                    productDao.inserir(produto);
 
+                    Log.d("MainActivity", "Produto salvo no banco");
+
+                    Toast.makeText(MainActivity.this, "Produto cadastrado!", Toast.LENGTH_SHORT).show();
+
+                    // Limpando campos
+                    etNomeProduto.setText("");
+                    etCodigoProduto.setText("");
+                    etPrecoProduto.setText("");
+                    etQuantidadeProduto.setText("");
                 }
-                // Criando objeto produto
-                Product produto = new Product();
-                produto.nome = nome;
-                produto.codigo = codigo;
-                produto.preco = preco;
-                produto.quantidade = quantidade;
+
+            } else {
+                Toast.makeText(MainActivity.this, "Valores devem ser positivos!", Toast.LENGTH_SHORT).show();
+            }
+
+        } else {
+            Log.d("MainActivity", "Erro: campos vazios");
+
+            Toast.makeText(MainActivity.this, "Preencha todos os campos!", Toast.LENGTH_SHORT).show();
+        }
+    });
+
+        // Botão para ir pra lista de produtos
+        btnListar.setOnClickListener(v ->
+    startActivity(new Intent(MainActivity.this, ListaActivity.class))
+            );
+    }
+}
