@@ -1,13 +1,12 @@
+package com.example.provaleo_abnercardoso;
+
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.widget.Button; // Adicionado
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.room.Room;
-import com.example.provaleo_abnercardoso.Product;
-import com.example.provaleo_abnercardoso.ProductDao;
-import com.example.provaleo_abnercardoso.ProductDatabase;
-import com.example.provaleo_abnercardoso.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +14,7 @@ import java.util.List;
 public class ListaActivity extends AppCompatActivity {
 
     private ListView listViewProdutos;
+    private Button btnVoltar; // Adicionado
     private ProductDao productDao;
 
     @Override
@@ -22,27 +22,46 @@ public class ListaActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lista);
 
+        // 1. Vincular os componentes do XML
         listViewProdutos = findViewById(R.id.listViewProdutos);
+        btnVoltar = findViewById(R.id.btnVoltar); // Adicionado
 
-        // Banco de dados
+        // 2. Configurar o clique do botão Voltar
+        btnVoltar.setOnClickListener(v -> {
+            finish(); // Fecha esta tela e volta para a anterior
+        });
+
+        // 3. Banco de dados Room
         ProductDatabase db = Room.databaseBuilder(
-                getApplicationContext(),
-                ProductDatabase.class,
-                "banco_produtos"
-        ).allowMainThreadQueries().build();
+                        getApplicationContext(),
+                        ProductDatabase.class,
+                        "banco_produtos"
+                )
+                .allowMainThreadQueries()
+                .build();
 
         productDao = db.productDao();
 
-        // Pegando os produtos
-        List<Product> lista = productDao.listar();
+        // 4. Buscar e exibir os dados
+        carregarProdutos();
+    }
 
-        // Transformando em texto
+    private void carregarProdutos() {
+        List<Product> lista = productDao.listarTodos();
         List<String> listaTexto = new ArrayList<>();
 
-        for (Product p : lista) {
-            listaTexto.add(p.nome + " - " + p.codigo + " - R$ " + p.preco);
+        if (lista != null && !lista.isEmpty()) {
+            for (Product p : lista) {
+                String nome = (p.nome != null) ? p.nome : "Sem nome";
+                String codigo = (p.codigo != null) ? p.codigo : "Sem código";
+                String preco = String.format("%.2f", p.preco);
+
+                listaTexto.add(nome + " - " + codigo + " - R$ " + preco);
+            }
+        } else {
+            listaTexto.add("Nenhum produto cadastrado.");
         }
-// Mostrando na tela
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
